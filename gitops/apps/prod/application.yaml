@@ -1,0 +1,22 @@
+# ArgoCD Application for prod. Deploys the existing Helm chart with values-prod.yaml.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lost-found-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/umeshtilak91/lost-found-platform
+    targetRevision: main
+    path: deploy/helm/lost-found
+    helm:
+      valueFiles:
+        - values.yaml
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  syncPolicy:
+    # prod: manual sync (no automated). Promote via PR + ArgoCD sync.
+    syncOptions: [CreateNamespace=true]

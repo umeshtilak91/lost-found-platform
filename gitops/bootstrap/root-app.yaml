@@ -1,0 +1,3 @@
+# Root "app-of-apps": points ArgoCD at /apps and /platform
+apiVersion: argoproj.io/v1alpha1
+kind: Application

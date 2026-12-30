@@ -1,0 +1,29 @@
+# App delivery: after images are pushed to ECR (ci.yml), bump the dev image tag
+# in the gitops folder. ArgoCD (in the cluster) then syncs the new version.
+# uat/prod are promoted by pull requests that change gitops/envs/<env>/values.yaml.
+name: deploy
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  bump-dev-tag:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set dev image tag to the built commit
+        run: |
+          SHA="${{ github.event.workflow_run.head_sha }}"
+          sed -i "s/tag: .*/tag: \"${SHA}\"/" gitops/envs/dev/values.yaml
+      - name: Commit the bump
+        run: |
+          git config user.name "deploy-bot"
+          git config user.email "deploy-bot@users.noreply.github.com"
+          git commit -am "dev: deploy ${{ github.event.workflow_run.head_sha }}" || echo "no change"
+          git push

@@ -1,0 +1,14 @@
+appUrl: https://uat.lostandfoundhub.in
+ingress:
+  host: uat.lostandfoundhub.in
+api:
+  replicas: 2
+  autoscaling: { enabled: true }
+  env:
+    S3_BUCKET: lf-uat-photos-CHANGE_ME
+    LOG_LEVEL: info
+web:
+  replicas: 2
+  autoscaling: { enabled: true }
+podDisruptionBudget:
+  enabled: true
