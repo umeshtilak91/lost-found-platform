@@ -1,0 +1,14 @@
+appUrl: https://dev.lostandfoundhub.in
+ingress:
+  host: dev.lostandfoundhub.in
+api:
+  replicas: 1
+  autoscaling: { enabled: false }
+  env:
+    S3_BUCKET: lf-dev-photos-CHANGE_ME
+    LOG_LEVEL: debug
+web:
+  replicas: 1
+  autoscaling: { enabled: false }
+podDisruptionBudget:
+  enabled: false

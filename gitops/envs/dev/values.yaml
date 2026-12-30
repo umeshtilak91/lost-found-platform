@@ -1,0 +1,4 @@
+# dev overrides — CI bumps image.tag here
+image:
+  tag: "PLACEHOLDER_SHA"
+replicaCount: 1

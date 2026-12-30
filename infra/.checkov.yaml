@@ -1,0 +1,8 @@
+framework:
+  - terraform
+quiet: true
+compact: true
+skip-check:
+  - CKV_AWS_79   # IMDSv1 - handled by EKS launch template defaults
+  - CKV2_AWS_11  # VPC flow logs - optional for dev, add in prod
+download-external-modules: true
